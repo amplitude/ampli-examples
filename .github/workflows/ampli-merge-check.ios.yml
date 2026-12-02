@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted-2x8-x86-64
     container:
       image: amplitudeinc/ampli-all:1.36.7@sha256:57ed740ad7bfd20b035b6d35b24ab3c120f1c8980161dfad5f87877a4c10beab
     env:
