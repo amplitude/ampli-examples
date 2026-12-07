@@ -1,0 +1,8 @@
+body { width: 330px; padding: 16px; margin: 0; font: 14px/1.5 Helvetica, Arial, sans-serif; color: #000; background: #fff; }
+h1 { font-size: 22px; }
+label { display: block; margin: 10px 0; }
+input:not([type="checkbox"]), select { box-sizing: border-box; width: 100%; padding: 6px; }
+button { margin: 4px 0; padding: 8px; cursor: pointer; }
+#complete { color: #fff; background: #0052F2; border: 1px solid #0052F2; }
+output { overflow-wrap: anywhere; }
+#status { min-height: 3em; }
