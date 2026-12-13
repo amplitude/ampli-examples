@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Amplitude task counter",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "A local demo task counter with optional completion analytics.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api2.amplitude.com/*",
+    "https://api.eu.amplitude.com/*"
+  ],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_popup": "popup.html"}
+}
