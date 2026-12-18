@@ -1,0 +1,28 @@
+name: Check Ampli tracking
+
+on:
+  push:
+    branches: [ampli-check]
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: ampli-test
+    container:
+      image: amplitudeinc/ampli:1.36.7@sha256:ac1d01654bafcf363f92cdd92b1ee90b48e6cf32b78ff068ee58498f8ba466d9
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check event calls
+        env:
+          AMPLI_TOKEN: ${{ secrets.AMPLI_TOKEN }}
+        run: |
+          set -eu
+          test -s ampli.json || { echo "Missing project ampli.json"; exit 1; }
+          : "${AMPLI_TOKEN:?Missing AMPLI_TOKEN}"
+          ampli status -t "$AMPLI_TOKEN"
