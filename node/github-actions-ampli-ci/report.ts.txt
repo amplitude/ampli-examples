@@ -1,0 +1,5 @@
+import { ampli } from "./ampli"
+
+export function recordSave(userId: string) {
+  ampli.reportSaved(userId)
+}
