@@ -3,9 +3,11 @@ name: Ampli Merge Check (Node V1)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ampli-merge-check.node-v1.yml'
       - 'node/javascript/v1/**'
       - 'node/typescript/v1/**'
+      # The build workflows test dependency-only changes without calling Ampli staging.
+      - '!**/package.json'
+      - '!**/yarn.lock'
 
 jobs:
   build:
