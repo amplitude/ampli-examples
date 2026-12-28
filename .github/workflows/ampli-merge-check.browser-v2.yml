@@ -3,9 +3,11 @@ name: Ampli Merge Check (Browser V2)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ampli-merge-check.browser-v2.yml'
       - 'browser/javascript/v2/react-app/**'
       - 'browser/typescript/v2/react-app/**'
+      # The build workflows test dependency-only changes without calling Ampli staging.
+      - '!**/package.json'
+      - '!**/yarn.lock'
 
 jobs:
   build:

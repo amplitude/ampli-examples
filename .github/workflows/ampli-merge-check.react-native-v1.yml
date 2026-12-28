@@ -3,9 +3,16 @@ name: Ampli Merge Check (ReactNative V1)
 on:
   pull_request:
     paths:
-      - '.github/workflows/ampli-merge-check.react-native-v1.yml'
       - 'react-native/javascript/v1/**'
       - 'react-native/typescript/v1/**'
+      # The build workflows test dependency-only changes without calling Ampli staging.
+      - '!**/package.json'
+      - '!**/yarn.lock'
+      - '!**/.ruby-version'
+      - '!**/Gemfile'
+      - '!**/Gemfile.lock'
+      - '!**/Podfile'
+      - '!**/Podfile.lock'
 
 jobs:
   build:
