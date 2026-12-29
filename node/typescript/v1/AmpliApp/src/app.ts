@@ -2,8 +2,8 @@ import dotenv from 'dotenv';
 import { LogLevel } from "@amplitude/types";
 import { Identify as AmplitudeIdentify } from '@amplitude/identify';
 import { Ampli, ampli, EventWithOptionalProperties } from './ampli';
-import { Page } from './middleware/segmentItlyPluginMiddleware';
-import { UserTrackExtra } from "./types";
+import { getSegmentMiddleware } from './middleware/segmentMiddleware';
+import { Page, UserTrackExtra } from "./types";
 import { Service1 } from "./services/service-1";
 import { getUserIdMiddleware } from "./middleware/userIdMiddleware";
 import loggingMiddleware from "./middleware/loggingMiddleware";
@@ -78,8 +78,9 @@ ampli.client.addEventMiddleware(loggingMiddleware);
 /**
  * 3rd party destination support
  */
-// const segmentMiddleware = getSegmentMiddleware(SEGMENT_WRITE_KEY);
-// ampli.client.addEventMiddleware(segmentMiddleware);
+// if (SEGMENT_WRITE_KEY) {
+//   ampli.client.addEventMiddleware(getSegmentMiddleware(SEGMENT_WRITE_KEY));
+// }
 
 /**
  * Centralize user id logic
@@ -88,12 +89,6 @@ ampli.client.addEventMiddleware(loggingMiddleware);
 //   () => 'ampli-user-id-from-resolver',
 //   () => 'ampli-device-id-from-resolver'
 // ));
-
-/**
- * Use Legacy Itly Plugins by adapting them to middleware
- */
-// const segmentItlyPluginMiddleware = getSegmentItlyPluginMiddleware(SEGMENT_WRITE_KEY);
-// ampli.client.addEventMiddleware(segmentItlyPluginMiddleware);
 
 /**
  * Middleware can also modify the event stream
@@ -192,7 +187,7 @@ ampli.eventWithDifferentCasingTypes(userId, {
 
 /**
  * Example Page Event
- * See segmentItlyPluginMiddleware.ts
+ * See segmentMiddleware.ts
  */
 ampli.track(userId, new Page({
   name: 'Sign up',
@@ -203,7 +198,8 @@ ampli.track(userId, new Page({
 const groupIdentify = new AmplitudeIdentify();
 groupIdentify.set('requiredBoolean', true);
 const groupIdentifyEvent = groupIdentify.identifyGroup('test group', 'node-ts-ampli');
-ampli.client.logEvent(groupIdentifyEvent);
+// Associate the group traits with the same Segment user as setGroup above.
+ampli.client.logEvent(groupIdentifyEvent, { segment: { userId } } satisfies UserTrackExtra);
 
 const myService = new Service1();
 myService.doAction1();

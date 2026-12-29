@@ -1,75 +1,78 @@
-import Segment from 'analytics-node';
+import { Analytics } from '@segment/analytics-node';
 import { Types } from '@amplitude/analytics-node';
 
 export default class SegmentPlugin implements Types.DestinationPlugin {
   name = 'segment';
-  type = Types.PluginType.DESTINATION as any;
-  segment: Segment;
+  readonly type = Types.PluginType.DESTINATION;
+  segment: Analytics;
 
   constructor(writeKey: string) {
     // Create Segment tracker
-    this.segment = new Segment(writeKey, {
-      flushAt: 1
-    });
+    this.segment = new Analytics({ writeKey, flushAt: 1 });
   }
 
   async setup(config: Types.Config): Promise<undefined> {
     return undefined;
   }
 
-  execute(context: Types.Event): Promise<Types.Result> {
-    return new Promise<Types.Result>(resolve => {
-      const {
-        event_type,
-        event_properties,
-        user_id,
-        user_properties,
-        groups,
-        group_properties
-      } = context;
-      const callback = (err: Error) => {
-        resolve({ event: context, code: err ? 0 : 200, message: err ? err.message : '' });
+  async execute(context: Types.Event): Promise<Types.Result> {
+    const {
+      event_type,
+      event_properties,
+      user_id,
+      device_id,
+      user_properties,
+      groups,
+      group_properties
+    } = context;
+
+    const identity = user_id ? { userId: user_id } : device_id ? { anonymousId: device_id } : undefined;
+    if (!identity) {
+      return { event: context, code: 0, message: 'Segment requires a user ID or a device ID.' };
+    }
+
+    const send = (dispatch: (callback: (err?: unknown) => void) => void) =>
+      new Promise<Types.Result>(resolve => {
+        dispatch(err => {
+          const message = err instanceof Error ? err.message : String(err ?? '');
+          resolve({ event: context, code: err ? 0 : 200, message });
+        });
+      });
+
+    switch (event_type) {
+      case Types.SpecialEventType.IDENTIFY:
+      case Types.SpecialEventType.GROUP_IDENTIFY: {
+        const groupIds = Object.values(groups ?? {}).flat();
+        if (groupIds.length === 0) {
+          return send(done => this.segment.identify({
+            ...identity,
+            traits: user_properties?.[Types.IdentifyOperation.SET],
+          }, done));
+        }
+
+        // Segment accepts a single group ID per call. Wait for every delivery.
+        const results = await Promise.all(groupIds.map(groupId =>
+          send(done => this.segment.group({
+            ...identity,
+            groupId,
+            traits: group_properties?.[Types.IdentifyOperation.SET],
+          }, done))
+        ));
+        return results.find(result => result.code !== 200) ?? results[0];
       }
 
-      switch (event_type) {
-        case Types.SpecialEventType.IDENTIFY:
-        case Types.SpecialEventType.GROUP_IDENTIFY:
-          const groupValues = groups ? Object.values(groups) : [];
-          if (groupValues.length === 0) {
-            this.segment.identify({
-              userId: user_id!,
-              traits: user_properties?.[Types.IdentifyOperation.SET],
-            }, callback);
-          } else {
-            this.segment.group({
-              userId: user_id!,
-              groupId: groupValues[0],
-              traits: group_properties?.[Types.IdentifyOperation.SET],
-            }, callback);
-          }
-          break;
-
-        case 'page':
-          // @ts-ignore
-          const { name, category, ...properties } = event_properties;
-
-          this.segment.page({
-            userId: user_id!,
-            category,
-            name,
-            properties,
-          }, callback);
-          break;
-
-        default:
-          this.segment.track({
-            userId: user_id!,
-            event: event_type,
-            properties: event_properties,
-          }, callback);
-          break;
+      case 'page': {
+        const { name, category, ...properties } = event_properties ?? {};
+        return send(done => this.segment.page({ ...identity, category, name, properties }, done));
       }
-    });
+
+      default:
+        return send(done => this.segment.track({
+          ...identity,
+          event: event_type,
+          properties: event_properties,
+        }, done));
+    }
   }
 
   async flush(): Promise<void> {

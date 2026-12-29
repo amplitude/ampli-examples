@@ -11,8 +11,6 @@ const userId = 'ampli-v2-node-js-user-id';
 dotenv.config()
 const { AMPLITUDE_API_KEY, SEGMENT_WRITE_KEY } = process.env;
 
-// let segmentPlugin;
-
 async function initAmpli()
 {
   /**
@@ -79,8 +77,9 @@ async function initAmpli()
   /**
    * 3rd party destination support
    */
-  // segmentPlugin = new SegmentPlugin(SEGMENT_WRITE_KEY);
-  // ampli.client.add(segmentPlugin);
+  // if (SEGMENT_WRITE_KEY) {
+  //   ampli.client.add(new SegmentPlugin(SEGMENT_WRITE_KEY));
+  // }
 }
 
 async function sendEvents() {

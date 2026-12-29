@@ -1,15 +1,16 @@
+import { beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { Ampli, ApiKey } from './ampli';
 import amplitude, { AmplitudeClient } from 'amplitude-js';
 
 describe('Ampli Browser TS SDK tests', () => {
   let ampli: Ampli;
   let userId = 'test-browser-ts-ampli-user-id';
-  let consoleLogMock: jest.SpyInstance;
-  let consoleErrorMock: jest.SpyInstance;
+  let consoleLogMock: MockInstance;
+  let consoleErrorMock: MockInstance;
 
   beforeEach(() => {
-    consoleLogMock = jest.spyOn(console, 'log').mockImplementation();
-    consoleErrorMock = jest.spyOn(console, 'error').mockImplementation();
+    consoleLogMock = vi.spyOn(console, 'log').mockImplementation(() => {});
+    consoleErrorMock = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     ampli = new Ampli();
     // Set API keys for tests
@@ -17,15 +18,10 @@ describe('Ampli Browser TS SDK tests', () => {
     ApiKey.dev = 'test-api-key-dev';
   });
 
-  afterEach(() => {
-    consoleLogMock.mockRestore();
-    consoleErrorMock.mockRestore();
-  });
-
   test('should identify()', () => {
     const mockAmp = {
-      setUserId: jest.fn(),
-      identify: jest.fn(),
+      setUserId: vi.fn(),
+      identify: vi.fn(),
     };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 
@@ -54,7 +50,7 @@ describe('Ampli Browser TS SDK tests', () => {
   });
 
   test('should setGroup()', () => {
-    const mockAmp = { setGroup: jest.fn() };
+    const mockAmp = { setGroup: vi.fn() };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 
     ampli.client.setGroup('Group name', 'Group Value');
@@ -67,7 +63,7 @@ describe('Ampli Browser TS SDK tests', () => {
   });
 
   test('should groupIdentify()', () => {
-    const mockAmp = { groupIdentify: jest.fn() };
+    const mockAmp = { groupIdentify: vi.fn() };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 
     const amplitudeIdentify = new amplitude.Identify();
@@ -90,9 +86,9 @@ describe('Ampli Browser TS SDK tests', () => {
 
   test('should track an event with no properties', () => {
     const mockAmp = {
-      setUserId: jest.fn(),
-      setDeviceId: jest.fn(),
-      logEvent: jest.fn(),
+      setUserId: vi.fn(),
+      setDeviceId: vi.fn(),
+      logEvent: vi.fn(),
     };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 
@@ -115,7 +111,7 @@ describe('Ampli Browser TS SDK tests', () => {
   });
 
   test('should track an event with properties of all types', () => {
-    const mockAmp = { logEvent: jest.fn() };
+    const mockAmp = { logEvent: vi.fn() };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 
     ampli.eventWithAllProperties({
@@ -145,9 +141,9 @@ describe('Ampli Browser TS SDK tests', () => {
 
   test('should identify and track', () => {
     const mockAmp = {
-      setUserId: jest.fn(),
-      identify: jest.fn(),
-      logEvent: jest.fn(),
+      setUserId: vi.fn(),
+      identify: vi.fn(),
+      logEvent: vi.fn(),
     };
     ampli.load({ client: { instance: mockAmp as unknown as AmplitudeClient } });
 

@@ -1,9 +1,9 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the Ampli example', () => {
   render(<App />);
-  const linkElement = screen.getByText(/Ampli Browser TypeScript Example with React/i);
-  expect(linkElement).toBeInTheDocument();
+  const heading = screen.getByRole('heading', { name: /Ampli Browser TypeScript Example with React/i });
+  expect(heading).toBeInTheDocument();
 });

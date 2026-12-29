@@ -5,7 +5,8 @@ on:
     paths:
       - 'node/javascript/v1/**'
       - 'node/typescript/v1/**'
-      # The build workflows test dependency-only changes without calling Ampli staging.
+      # Documentation and dependency changes don't affect Ampli instrumentation.
+      - '!**/*.md'
       - '!**/package.json'
       - '!**/yarn.lock'
 
