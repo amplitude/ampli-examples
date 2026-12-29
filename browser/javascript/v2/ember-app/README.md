@@ -4,7 +4,7 @@ An example Ember.js app using the Ampli Browser SDK
 # Usage
 
 ### Setup the project
-You will need to do the following before running the app.
+Use Yarn Classic and a Node.js version supported by the CLI (`^20.19.0 || ^22.13.0 || >=24`).
 
 `yarn install`
 

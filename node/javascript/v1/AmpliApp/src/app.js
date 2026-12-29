@@ -76,8 +76,9 @@ ampli.client.addEventMiddleware(loggingMiddleware);
 /**
  * 3rd party destination support
  */
-// const segmentMiddleware = getSegmentMiddleware(SEGMENT_WRITE_KEY);
-// ampli.client.addEventMiddleware(segmentMiddleware);
+// if (SEGMENT_WRITE_KEY) {
+//   ampli.client.addEventMiddleware(getSegmentMiddleware(SEGMENT_WRITE_KEY));
+// }
 
 /**
  * Centralize user id logic
@@ -86,12 +87,6 @@ ampli.client.addEventMiddleware(loggingMiddleware);
 //   () => 'ampli-user-id-from-resolver',
 //   () => 'ampli-device-id-from-resolver'
 // ));
-
-/**
- * Use Legacy Itly Plugins by adapting them to middleware
- */
-// const segmentItlyPluginMiddleware = getSegmentItlyPluginMiddleware(SEGMENT_WRITE_KEY);
-// ampli.client.addEventMiddleware(segmentItlyPluginMiddleware);
 
 /**
  * Middleware can also modify the event stream
@@ -191,7 +186,8 @@ ampli.client.logEvent(setGroupIdentifyEvent);
 const groupIdentify = new AmplitudeIdentify();
 groupIdentify.set('requiredBoolean', true);
 const groupIdentifyEvent = groupIdentify.identifyGroup('test group', 'node-js-ampli');
-ampli.client.logEvent(groupIdentifyEvent);
+// Associate the group traits with the same Segment user as setGroup above.
+ampli.client.logEvent(groupIdentifyEvent, { segment: { userId } });
 
 /**
  * Flush all pending events

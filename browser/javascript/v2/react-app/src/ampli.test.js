@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 import * as amplitude from '@amplitude/analytics-browser';
 import { Ampli } from './ampli';
 
@@ -7,13 +8,8 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   let consoleErrorMock;
 
   beforeEach(() => {
-    consoleLogMock = jest.spyOn(console, 'log').mockImplementation();
-    consoleErrorMock = jest.spyOn(console, 'error').mockImplementation();
-  });
-
-  afterEach(() => {
-    consoleLogMock.mockRestore();
-    consoleErrorMock.mockRestore();
+    consoleLogMock = vi.spyOn(console, 'log').mockImplementation(() => {});
+    consoleErrorMock = vi.spyOn(console, 'error').mockImplementation(() => {});
   });
 
   test('should log warning if load() without any arguments', async () => {
@@ -28,7 +24,7 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   });
 
   test('should identify()', async () => {
-    const send = jest.fn().mockReturnValue({
+    const send = vi.fn().mockReturnValue({
       status: 'success',
       statusCode: 200,
       body: {
@@ -66,7 +62,7 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   });
 
   test('should setGroup()', async () => {
-    const send = jest.fn().mockReturnValue({
+    const send = vi.fn().mockReturnValue({
       status: 'success',
       statusCode: 200,
       body: {
@@ -99,7 +95,7 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   });
 
   test('should groupIdentify()', async () => {
-    const send = jest.fn().mockReturnValue({
+    const send = vi.fn().mockReturnValue({
       status: 'success',
       statusCode: 200,
       body: {
@@ -142,7 +138,7 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   });
 
   test('should track an event with no properties', async () => {
-    const send = jest.fn().mockReturnValue({
+    const send = vi.fn().mockReturnValue({
       status: 'success',
       statusCode: 200,
       body: {
@@ -173,7 +169,7 @@ describe('Ampli Browser JS SDK V2 tests', () => {
   });
 
   test('should track an event with properties of all types', async () => {
-    const send = jest.fn().mockReturnValue({
+    const send = vi.fn().mockReturnValue({
       status: 'success',
       statusCode: 200,
       body: {

@@ -4,11 +4,11 @@ An example app using the Ampli Node SDK
 # Usage
 
 ### Setup the project
-You will need to do the following before running the app.
+Use Node.js 20 or later and Yarn Classic.
 1. Create a `.env` with your API keys
    1. `cp .env.example .env`
    2. Set your Amplitude API key
-   3. (Optional) To use Segment middleware set a Segment write key
+   3. (Optional) To forward events to Segment, set `SEGMENT_WRITE_KEY` and uncomment the `getSegmentMiddleware` block in [src/app.ts](src/app.ts).
 2. `yarn install`
 
 ### Run the app

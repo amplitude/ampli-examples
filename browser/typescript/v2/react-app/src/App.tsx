@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import * as amplitude from '@amplitude/analytics-browser';
 import logo from './logo.svg';
@@ -7,7 +6,7 @@ import SegmentPlugin from './plugins/segmentPlugin';
 
 import { DefaultConfiguration, EventWithOptionalProperties, ampli } from './ampli';
 
-const { REACT_APP_AMPLITUDE_API_KEY = '', REACT_APP_SEGMENT_WRITE_KEY = '' } = process.env;
+const { REACT_APP_AMPLITUDE_API_KEY = '', REACT_APP_SEGMENT_WRITE_KEY = '' } = import.meta.env;
 
 const userId = 'ampli-v2-browser-ts-user-id';
 
@@ -41,12 +40,6 @@ const userId = 'ampli-v2-browser-ts-user-id';
 // ampli.load({ client: { instance: amplitude } });
 
 /**
- * OR Use an existing window.amplitude instance from code snippet (not recommended)
- */
-// window.amplitude.init(REACT_APP_AMPLITUDE_API_KEY);
-// ampli.load({ client: { instance: window.amplitude as any } });
-
-/**
  * OR Specify AmplitudeClient 'options'
  */
 ampli.load({
@@ -60,7 +53,7 @@ ampli.load({
  * For testing you can disable ampli
  */
 // ampli.load({
-//   disabled: process.env.IS_TESTING ? true : false,
+//   disabled: import.meta.env.MODE === 'test',
 // });
 
 /**

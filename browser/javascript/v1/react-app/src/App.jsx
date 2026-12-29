@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import amplitude from 'amplitude-js';
 import logo from './logo.svg';
 import './App.css';
@@ -6,7 +5,7 @@ import './App.css';
 import { ampli, DefaultOptions, EventWithOptionalProperties } from './ampli';
 import { getSegmentMiddleware, loggingMiddleware, stopMiddleware } from './middleware';
 
-const { REACT_APP_AMPLITUDE_API_KEY = '', REACT_APP_SEGMENT_WRITE_KEY = '' } = process.env;
+const { REACT_APP_AMPLITUDE_API_KEY = '', REACT_APP_SEGMENT_WRITE_KEY = '' } = import.meta.env;
 
 const userId = 'ampli-browser-js-user-id';
 
@@ -41,12 +40,6 @@ const userId = 'ampli-browser-js-user-id';
 // ampli.load({ client: { instance } });
 
 /**
- * OR Use an existing window.amplitude instance from code snippet (not recommended)
- */
-// const instance = window.amplitude.getInstance().init(REACT_APP_AMPLITUDE_API_KEY);
-// ampli.load({ client: { instance as any } });
-
-/**
  * OR Specify AmplitudeClient 'options'
  */
 ampli.load({
@@ -60,7 +53,7 @@ ampli.load({
  * For testing you can disable ampli
  */
 // ampli.load({
-//   disabled: process.env.IS_TESTING ? true : false,
+//   disabled: import.meta.env.MODE === 'test',
 // });
 
 /**
