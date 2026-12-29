@@ -38,7 +38,7 @@ export function getSegmentMiddleware(writeKey: string): Middleware {
         }
 
         const traits = 'group_properties' in event ? event.group_properties?.[IdentifyOperation.SET] : undefined;
-        for (const groupId of Object.values(groups ?? {}).flat()) {
+        for (const groupId of new Set(Object.values(groups ?? {}).flat())) {
           segment.group({ ...identity, groupId, traits });
         }
         break;

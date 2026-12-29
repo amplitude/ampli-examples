@@ -76,3 +76,14 @@ test('forwards each membership and keeps the user traits', () => {
   expect(segment.identify).toHaveBeenCalledWith({ userId: 'user', traits: { team: 'red', region: 'west' } });
   expect(next).toHaveBeenCalledTimes(1);
 });
+
+test('sends a shared group ID once and keeps both membership traits', () => {
+  const { middleware, segment, next } = setup();
+  const event = new Identify().setGroup('team', '123').setGroup('region', '123').identifyUser('user');
+  middleware({ event }, next);
+
+  expect(segment.group).toHaveBeenCalledTimes(1);
+  expect(segment.group).toHaveBeenCalledWith({ userId: 'user', groupId: '123' });
+  expect(segment.identify).toHaveBeenCalledWith({ userId: 'user', traits: { team: '123', region: '123' } });
+  expect(next).toHaveBeenCalledWith({ event });
+});

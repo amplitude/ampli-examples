@@ -11,6 +11,11 @@ Use Node.js 20 or later and Yarn Classic.
    3. (Optional) To forward events to Segment, set `SEGMENT_WRITE_KEY` and uncomment the `getSegmentMiddleware` block in [src/app.ts](src/app.ts).
 2. `yarn install`
 
+### Segment group IDs
+This example assumes group IDs are unique across group types. If `team` and `region` both use `"123"`, the adapter sends one Segment group call for that ID per event. Later events can still update its traits.
+
+For distinct groups, use IDs such as `team:123` and `region:123` consistently for membership and trait updates.
+
 ### Run the app
 You can run the app using the events from our sample tracking plan.
 This will log events to your Amplitude project.

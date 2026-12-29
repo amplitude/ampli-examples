@@ -42,7 +42,7 @@ function getSegmentMiddleware(writeKey) {
         }
 
         const traits = event.group_properties?.[IdentifyOperation.SET];
-        for (const groupId of Object.values(groups ?? {}).flat()) {
+        for (const groupId of new Set(Object.values(groups ?? {}).flat())) {
           segment.group({ ...identity, groupId, traits });
         }
         break;
