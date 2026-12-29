@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/amplitude/Amplitude-Swift",
       "state" : {
-        "branch" : "AMP-67635-objc-support-properties",
-        "revision" : "5b6b7c917edde1cb8bf59ee7383442c8a4cd2759"
+        "revision" : "746d433171ffa8ca67d3e7ca78f6cc32baa43667",
+        "version" : "0.7.3"
       }
     },
     {

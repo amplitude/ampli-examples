@@ -3,23 +3,24 @@ name: CI - iOS V2 Tests
 on:
   pull_request:
     paths:
+      - '.github/workflows/ci-build-ios-v2-test.yml'
       - 'ios/objective-c/v2/**'
       - 'ios/swift/v2/**'
+
+permissions:
+  contents: read
 
 jobs:
   test:
     name: Test
-    runs-on: macos-12
-    strategy:
-      matrix:
-        ruby-version: ["2.7.x"]
+    runs-on: macos-26
+    env:
+      DESTINATION: 'platform=iOS Simulator,name=iPhone 17,OS=latest'
     steps:
       - name: Check out Git repository
-        uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5 # v2
-
-      - name: Set Xcode 14.2
-        run: |
-          sudo xcode-select -switch /Applications/Xcode_14.2.app
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Swift iOS Tests
         working-directory: ./ios/swift/v2/AmpliSwiftSampleApp
@@ -28,7 +29,8 @@ jobs:
             -project AmpliSwiftSampleApp.xcodeproj \
             -scheme AmpliSwiftSampleAppTests \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 14,OS=16.2'
+            -destination "$DESTINATION" \
+            -onlyUsePackageVersionsFromResolvedFile
 
       - name: Objective-C iOS Tests
         working-directory: ./ios/objective-c/v2/AmpliObjectiveCSampleApp
@@ -37,4 +39,4 @@ jobs:
             -project AmpliObjectiveCSampleApp.xcodeproj \
             -scheme AmpliObjectiveCSampleApp \
             -sdk iphonesimulator \
-            -destination 'platform=iOS Simulator,name=iPhone 14,OS=16.2'
+            -destination "$DESTINATION"
