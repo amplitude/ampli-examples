@@ -1,0 +1,59 @@
+name: CI - React Native iOS
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ci-build-react-native-ios.yml'
+      - 'react-native/*/*/AmpliApp/ios/**'
+      - 'react-native/*/*/AmpliApp/package.json'
+      - 'react-native/*/*/AmpliApp/yarn.lock'
+      - 'react-native/*/*/AmpliApp/.ruby-version'
+      - 'react-native/*/*/AmpliApp/.bundle/config'
+      - 'react-native/*/*/AmpliApp/Gemfile'
+      - 'react-native/*/*/AmpliApp/Gemfile.lock'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    strategy:
+      matrix:
+        language: [javascript, typescript]
+        version: [v1, v2]
+    defaults:
+      run:
+        working-directory: react-native/${{ matrix.language }}/${{ matrix.version }}/AmpliApp
+    env:
+      # React Native 0.77 pins fmt 11.0.2, which fails to compile with Xcode 26.4 and later.
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      BUNDLE_FROZEN: 'true'
+      COCOAPODS_DISABLE_STATS: 'true'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.x'
+
+      - name: Select the app's Ruby version from the runner tool cache
+        run: |
+          ruby_bin="$RUNNER_TOOL_CACHE/Ruby/$(cat .ruby-version)/$(uname -m)/bin"
+          test -x "$ruby_bin/ruby"
+          echo "$ruby_bin" >> "$GITHUB_PATH"
+
+      - run: yarn install --frozen-lockfile
+      - run: bundle install
+
+      - name: Build for the iOS simulator
+        working-directory: react-native/${{ matrix.language }}/${{ matrix.version }}/AmpliApp/ios
+        run: |
+          bundle exec pod install --deployment
+          xcodebuild build \
+            -workspace AmpliApp.xcworkspace \
+            -scheme AmpliApp \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator'

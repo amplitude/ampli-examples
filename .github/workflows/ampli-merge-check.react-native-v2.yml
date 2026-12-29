@@ -14,6 +14,14 @@ on:
       - '!**/Gemfile.lock'
       - '!**/Podfile'
       - '!**/Podfile.lock'
+      - '!**/*.xcodeproj/project.pbxproj'
+      - '!**/android/**/*.gradle'
+      - '!**/android/gradle.properties'
+      - '!**/android/gradle/wrapper/gradle-wrapper.properties'
+      - '!**/AndroidManifest.xml'
+      - '!**/AmpliApp/babel.config.js'
+      - '!**/AmpliApp/metro.config.js'
+      - '!**/AmpliApp/.eslintrc.js'
 
 jobs:
   build:
