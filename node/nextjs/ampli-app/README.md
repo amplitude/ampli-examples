@@ -3,8 +3,9 @@ An example Next.js app using the Ampli Node SDK
 
 # Usage
 
-### Setup the project
-You will need to do the following before running the app.
+### Set up the project
+Use Yarn Classic (1.x) and a Node.js version supported by the lint tools (`^20.19.0 || ^22.13.0 || >=24`).
+
 1. Create a `.env.local` with your API keys
    1. `cp .env.local.example .env.local`
    2. Set your Amplitude API key

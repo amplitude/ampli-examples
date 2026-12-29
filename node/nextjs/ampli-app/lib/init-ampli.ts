@@ -34,6 +34,10 @@ const AMPLITUDE_API_KEY = process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY;
 /**
  * OR Specify AmplitudeClient 'config'
  */
+if (!AMPLITUDE_API_KEY) {
+    throw new Error('Set NEXT_PUBLIC_AMPLITUDE_API_KEY in .env.local before running or building the app.');
+}
+
 ampli.load({
     client: {
         apiKey: AMPLITUDE_API_KEY,
