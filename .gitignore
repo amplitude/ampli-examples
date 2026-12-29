@@ -19,6 +19,7 @@ node_modules
 .vscode
 
 # iOS Related
+/react-native/*/*/AmpliApp/vendor/bundle/
 **/Pods
 Podfile.lock
 xcuserdata

@@ -10,7 +10,12 @@ You will need to do the following before running the app.
     2. Set your Amplitude API key
     3. (Optional) To use Segment middleware set a Segment write key
 2. `yarn install`
-3. iOS: `cd ./ios && pod install`
+3. For iOS, use the Ruby version in [`.ruby-version`](.ruby-version) and run these commands from `AmpliApp` to install the [pinned CocoaPods dependencies](../../../README.md).
+
+   ```sh
+   bundle install
+   (cd ios && bundle exec pod install)
+   ```
 
 ### Run the app
 You can run the app using the events from our sample tracking plan.

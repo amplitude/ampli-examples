@@ -1,6 +1,12 @@
 source 'https://rubygems.org'
 
-# You may use http://rbenv.org/ or https://rvm.io/ to install and use this version
-ruby '2.7.4'
+ruby file: '.ruby-version'
 
-gem 'cocoapods', '~> 1.11', '>= 1.11.2'
+gem 'cocoapods', '~> 1.17'
+gem 'activesupport', '>= 8.0.5.2'
+# ActiveSupport 8.0 passes quirks_mode, which json 3 rejects during pod install.
+gem 'json', '>= 2.21.2', '< 3'
+
+# CocoaPods Core 1.17.0 excludes patched ActiveSupport 8.0 releases.
+# Remove this pin once a release includes https://github.com/CocoaPods/Core/pull/790.
+gem 'cocoapods-core', git: 'https://github.com/CocoaPods/Core.git', ref: '192be1ad00bc6b5744183bbea4cd4d71e87a8c5b'
