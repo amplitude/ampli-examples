@@ -3,13 +3,13 @@ const { SegmentPlugin } = require('../src/plugins/segmentPlugin');
 
 jest.mock('@segment/analytics-node');
 
-test('sends one call per group and reports a failure even when another group succeeds first', async () => {
+test('sends one call per distinct group ID and reports a failure even when another group succeeds first', async () => {
   const plugin = new SegmentPlugin('test-key');
   const group = plugin.segment.group;
   const event = {
     event_type: Types.SpecialEventType.IDENTIFY,
     user_id: 'user',
-    groups: { team: ['red', 'blue'], region: 'west' },
+    groups: { team: ['red', 'blue', 'red'], region: 'west', office: 'blue' },
   };
 
   const result = plugin.execute(event);

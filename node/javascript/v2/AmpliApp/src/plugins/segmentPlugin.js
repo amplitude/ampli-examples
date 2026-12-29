@@ -39,7 +39,8 @@ class SegmentPlugin {
     switch (event_type) {
       case Types.SpecialEventType.IDENTIFY:
       case Types.SpecialEventType.GROUP_IDENTIFY: {
-        const groupIds = Object.values(groups ?? {}).flat();
+        // Segment identifies groups by ID alone, so distinct groups need unique IDs across types.
+        const groupIds = [...new Set(Object.values(groups ?? {}).flat())];
         if (groupIds.length === 0) {
           return send(done => this.segment.identify({
             ...identity,
