@@ -7,6 +7,14 @@ outside upstream support. Revisit it when migrating the examples to React 19.
 Use Node.js 22 and Yarn Classic 1.22. From any `AmpliApp` directory, follow
 the app README to configure your keys, then run `yarn install --frozen-lockfile`.
 
+## Segment dependency
+
+Yarn Classic warns that `shell-quote` 1.12.1 differs from the 1.8.0 pin in
+`@segment/sovran-react-native` 1.1.2. Each app limits its resolution to that
+dependency. Remove it when upgrading to a Sovran release without the pin.
+Sovran 1.1.5 drops the dependency but expects AsyncStorage 2.x, while the
+analytics SDKs in these examples use AsyncStorage 1.x.
+
 ## iOS
 
 Use Xcode 26.3 and the Ruby version in `.ruby-version`. The app targets iOS 15.1
