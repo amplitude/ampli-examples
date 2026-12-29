@@ -38,7 +38,9 @@ export function getSegmentMiddleware(writeKey: string): Middleware {
         }
 
         const traits = 'group_properties' in event ? event.group_properties?.[IdentifyOperation.SET] : undefined;
-        for (const groupId of Object.values(groups ?? {}).flat()) {
+        // Segment identifies groups by ID alone, so distinct groups need unique IDs across types.
+        const groupIds = new Set(Object.values(groups ?? {}).flat());
+        for (const groupId of groupIds) {
           segment.group({ ...identity, groupId, traits });
         }
         break;
