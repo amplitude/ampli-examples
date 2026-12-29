@@ -5,7 +5,8 @@ on:
     paths:
       - 'react-native/javascript/v1/**'
       - 'react-native/typescript/v1/**'
-      # The build workflows test dependency-only changes without calling Ampli staging.
+      # Documentation and dependency changes don't affect Ampli instrumentation.
+      - '!**/*.md'
       - '!**/package.json'
       - '!**/yarn.lock'
       - '!**/.ruby-version'
