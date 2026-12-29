@@ -10,7 +10,7 @@ You will need to do the following before running the app.
     2. Set your Amplitude API key
     3. (Optional) To use Segment middleware set a Segment write key
 2. `yarn install`
-3. For iOS, use the Ruby version in [`.ruby-version`](.ruby-version) and run these commands from `AmpliApp` to install the [pinned CocoaPods dependencies](../../../README.md).
+3. For iOS, use [Xcode 26.3](../../../TOOLCHAIN.md#ios) and the Ruby version in [`.ruby-version`](.ruby-version). Run these commands from `AmpliApp` to install the [pinned CocoaPods dependencies](../../../README.md).
 
    ```sh
    bundle install
